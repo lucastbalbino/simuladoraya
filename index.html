@@ -69,6 +69,7 @@ select, input[type=number] { font-size: 15px; padding: 8px 10px; border: 1px sol
 .delta.gain { color: var(--good); }
 .delta.loss { color: var(--loss); }
 .delta.zero { color: var(--muted); }
+.delta small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 2px; white-space: nowrap; }
 .ref { margin-top: 16px; }
 .prem { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 12px; }
 .prem label { display: flex; flex-direction: column; gap: 4px; }
@@ -265,8 +266,10 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 32px; font-size: 12p
     }
     const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
     const dB = v.B - v.A;
-    const deltaTxt = Math.abs(dB) < 0.5 ? "Sem diferença" : (dB > 0 ? "Ganho de " : "Perda de ") + brl2.format(Math.abs(dB));
-    $("#sumB").insertAdjacentHTML("beforeend", `<dt class="lab">Em relação à A</dt><dd class="delta ${Math.abs(dB) < 0.5 ? "zero" : dB > 0 ? "gain" : "loss"}">${deltaTxt}</dd>`);
+    const dPct = Math.abs(dB) < 0.5 ? "" : `${pc2.format(Math.abs(dB) / P * 100)}% do preço do lote`;
+    const deltaTxt = Math.abs(dB) < 0.5 ? "Sem diferença" : (dB > 0 ? "Ganho de " : "Perda de ") + brl2.format(Math.abs(dB)) + ` (${dPct})`;
+    const deltaHtml = Math.abs(dB) < 0.5 ? "Sem diferença" : (dB > 0 ? "Ganho de " : "Perda de ") + brl2.format(Math.abs(dB)) + ` <small>${dPct}</small>`;
+    $("#sumB").insertAdjacentHTML("beforeend", `<dt class="lab">Em relação à A</dt><dd class="delta ${Math.abs(dB) < 0.5 ? "zero" : dB > 0 ? "gain" : "loss"}">${deltaHtml}</dd>`);
     $("#sumA").insertAdjacentHTML("beforeend", `<dt class="lab">Em relação à A</dt><dd class="mut">Base da comparação</dd>`);
     const diff = v.A - v.B, tie = Math.abs(diff) < P * .0005;
     const best = diff > 0 ? "A" : "B", other = best === "A" ? "B" : "A";
@@ -287,7 +290,8 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 32px; font-size: 12p
     // barra fixa do celular: resultado sempre à vista enquanto se mexe nas propostas
     const cls = Math.abs(dB) < 0.5 ? "" : dB > 0 ? "g" : "r";
     const sub = tie ? "Empate em valor presente" : `${best} aceita até ${pc2.format((1 - v[other] / v[best]) * 100)}% de desconto a mais`;
-    $("#mtxt").innerHTML = `<b>B em relação à A: <span class="${cls}">${lc(deltaTxt)}</span></b>${sub}`;
+    const deltaShort = Math.abs(dB) < 0.5 ? "sem diferença" : (dB > 0 ? "ganho de " : "perda de ") + brl2.format(Math.abs(dB)) + ` (${pc2.format(Math.abs(dB) / P * 100)}% do lote)`;
+    $("#mtxt").innerHTML = `<b>B em relação à A: <span class="${cls}">${deltaShort}</span></b>${sub}`;
   }
 
   fillQuadras(); fillLots();
