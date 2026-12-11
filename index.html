@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparar propostas AYA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend+Exa:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #1a2417; --sage: #4a6552; --stone: #d9d9d1; --linen: #f4f4ef;
+  --band: var(--forest); --band-ink: #f4f4ef; --band-muted: #aab3a5;
+  --bg: var(--stone); --panel: var(--linen); --ink: var(--forest); --muted: #5b655a; --line: #cfd0c6;
+  --accent: var(--sage); --accent-ink: var(--linen); --good: #3e6b4c; --paper: #ffffff;
+  --verdict: var(--forest); --verdict-ink: var(--linen); --verdict-soft: #c7d8cb; --loss: #a3412a;
+  --font-display: "Lexend Exa", Arial, sans-serif; --font-body: "Figtree", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --band: #0e140d; --band-ink: #ecede6; --band-muted: #97a093; --bg: #10160f; --panel: #172016; --ink: #e8eae2; --muted: #a1a99c; --line: #2d382b;
+    --accent: #8fb09a; --accent-ink: #10160f; --good: #9cc5a6; --paper: #10160f; --verdict: #243223; --verdict-ink: #ecede6; --verdict-soft: #b7c9ba; --loss: #e3a58c; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header { background: var(--band); color: var(--band-ink); padding: 14px 24px; }
+.hin { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 18px; }
+.hin img { height: 30px; width: auto; display: block; }
+.rule { width: 1px; align-self: stretch; background: rgba(244, 244, 239, .16); }
+header h1 { font-family: var(--font-display); font-size: 14px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; }
+header .sub { color: var(--band-muted); font-size: 13px; margin-top: 3px; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 28px; }
+.lab { font-family: var(--font-display); font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lot { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; }
+.lot label { display: flex; flex-direction: column; gap: 4px; }
+select, input[type=number] { font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); min-width: 0; max-width: 100%; }
+.lot .info { font-size: 14px; color: var(--muted); padding-bottom: 9px; }
+.lot .info b { color: var(--ink); }
+.verdict { margin-top: 16px; background: var(--verdict); color: var(--verdict-ink); border-radius: 6px; padding: 16px 20px; font-size: 15px; line-height: 1.5; display: flex; gap: 16px; align-items: flex-start; }
+.verdict .txt { flex: 1; }
+.verdict b { font-size: 19px; display: block; margin-bottom: 2px; }
+.verdict .n { color: var(--verdict-soft); }
+.copy { flex: none; border: 1px solid rgba(244, 244, 239, .35); background: transparent; color: inherit; border-radius: 4px; padding: 7px 12px; font-size: 13px; font-weight: 500; cursor: pointer; }
+.copy:hover { background: rgba(244, 244, 239, .1); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; }
+.card.win { border-color: var(--good); box-shadow: 0 0 0 2px var(--good) inset; }
+.chead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chead h2, .chead h3 { font-family: var(--font-display); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.wtag { font-size: 12px; font-weight: 700; color: var(--good); }
+.pre { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pre button { border: 1px solid var(--line); background: var(--paper); border-radius: 4px; padding: 6px 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.pre button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; align-items: end; }
+.fields label { display: flex; flex-direction: column; gap: 4px; }
+.fields select:disabled { opacity: .55; }
+.sum { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.sum dt { padding-top: 3px; }
+.sum dd { margin: 0; }
+.sum .vp { font-size: 22px; font-weight: 700; line-height: 1.15; }
+.sum .vp small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.mut { color: var(--muted); font-size: 13px; }
+.delta { font-size: 17px; font-weight: 700; }
+.delta.gain { color: var(--good); }
+.delta.loss { color: var(--loss); }
+.delta.zero { color: var(--muted); }
+.ref { margin-top: 16px; }
+.prem { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 12px; }
+.prem label { display: flex; flex-direction: column; gap: 4px; }
+.prem input { width: 130px; }
+.pnote { margin: 10px 0 0; }
+input[type=text] { font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); min-width: 0; max-width: 100%; width: 100%; }
+.premtop { margin-left: auto; display: flex; gap: 10px; }
+.premtop .pv { display: flex; flex-direction: column; gap: 4px; min-width: 96px; padding: 0 0 2px; }
+.premtop .pv b { font-size: 16px; font-weight: 600; padding: 7px 10px; border: 1px dashed var(--line); border-radius: 4px; }
+.copybox { width: 100%; margin-top: 8px; font: inherit; font-size: 14px; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.mbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--verdict); color: var(--verdict-ink); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); gap: 12px; align-items: center; box-shadow: 0 -4px 16px rgba(0, 0, 0, .2); }
+.mbar .t { flex: 1; color: inherit; text-decoration: none; font-size: 13.5px; line-height: 1.3; min-width: 0; }
+.mbar .t b { display: block; font-size: 15px; }
+.mbar .t .g { color: #a9e0b6; } .mbar .t .r { color: #f2b9a3; }
+.mbar button { flex: none; border: 1px solid rgba(244, 244, 239, .35); background: transparent; color: inherit; border-radius: 4px; padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 32px; font-size: 12px; color: var(--muted); }
+@media (max-width: 980px) { .grid { grid-template-columns: 1fr; } .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .verdict { flex-direction: column; } }
+@media (max-width: 760px) {
+  body { padding-bottom: 84px; }
+  header { padding: 12px 16px; } .hin { gap: 12px; } .hin img { height: 24px; } header h1 { font-size: 12px; letter-spacing: .2em; } header .sub { font-size: 12px; }
+  main { padding: 14px 16px 18px; } footer { padding: 0 16px 24px; }
+  .lot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 8px 10px; } .lot .info { grid-column: 1 / -1; padding-bottom: 0; }
+  select, input[type=text] { font-size: 16px; padding: 10px; }
+  .verdict { padding: 14px 16px; font-size: 14px; gap: 12px; } .verdict b { font-size: 17px; } .copy { width: 100%; padding: 11px; font-size: 14px; }
+  .grid { gap: 12px; margin-top: 12px; } .card { padding: 14px; }
+  .pre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .pre button { min-height: 42px; padding: 8px 4px; font-size: 13px; }
+  .fields { gap: 10px; }
+  .sum { grid-template-columns: 1fr; gap: 0; } .sum dt { padding-top: 9px; } .sum .vp { font-size: 20px; }
+  .premtop { grid-column: 1 / -1; margin-left: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .mbar { display: flex; }
+}
+</style>
+</head>
+<body>
+<header><div class="hin"><img src="aya-logo.png" alt="AYA Condomínio Resort"><span class="rule"></span><div><h1>Comparar propostas</h1><div class="sub">Fase 1 · Tabela de vendas de 11/12/2026</div></div></div></header>
+<main>
+  <div class="lot">
+    <label><span class="lab">Quadra</span><select id="q" aria-label="Quadra"></select></label>
+    <label><span class="lab">Lote</span><select id="l" aria-label="Lote"></select></label>
+    <span class="info" id="info"></span>
+    <div class="premtop" role="group" aria-label="Premissas do valor presente">
+      <div class="pv"><span class="lab">Taxa ao mês</span><b id="tma"></b></div>
+      <div class="pv"><span class="lab">IPCA ao ano</span><b id="ipca"></b></div>
+    </div>
+  </div>
+  <div class="verdict" id="verbox" aria-live="polite"><div class="txt" id="ver"></div><button type="button" class="copy" data-copy>Copiar resumo</button></div>
+  <textarea id="copybox" class="copybox" rows="6" readonly hidden aria-label="Resumo para copiar"></textarea>
+  <div class="grid"><section class="card" id="cardA" aria-label="Proposta A"></section><section class="card" id="cardB" aria-label="Proposta B"></section></div>
+</main>
+<footer>Simulação de apoio à negociação. Não é proposta nem tabela oficial. Parcelas antes da correção pelo IPCA. No valor presente, os recebimentos são trazidos a hoje pela taxa ao mês, e as parcelas com IPCA crescem pela projeção indicada no topo.</footer>
+<div class="mbar" id="mbar" aria-hidden="true"><a class="t" href="#verbox" id="mtxt"></a><button type="button" data-copy tabindex="-1">Copiar</button></div>
+<script>
+(() => {
+  const RAW = [[1,1,430.41,"E",344290],[1,2,392.99,"D",333990],[1,3,362.65,"D",308290],[1,4,363.82,"D",309190],[1,5,373.09,"D",317090],[1,6,403.05,"D",342590],[1,7,486.71,"D",413690],[1,8,482.84,"D",410390],[1,9,566.1,"D",481190],[2,1,487.2,"B",453090],[2,2,401.01,"A",388990],[2,3,491.5,"A",476790],[2,4,478.31,"A",463990],[2,5,444.38,"A",430990],[2,6,410.26,"A",397990],[2,7,494.88,"A",479990],[2,8,537.34,"B",499690],[2,9,623.37,"C",560990],[4,1,485.19,"A",470590],[4,2,595.46,"A",577590],[4,3,370.08,"B",344190],[4,4,360.0,"A",349190],[4,5,360.0,"A",349190],[4,6,360.0,"A",349190],[4,7,370.0,"A",358890],[5,1,891.62,"C",802490],[5,2,1205.94,"D",1024990],[5,3,1201.27,"D",1021090],[5,4,888.29,"D",754990],[5,5,630.0,"C",566990],[5,6,540.0,"C",485990],[5,7,540.0,"C",485990],[5,8,540.0,"C",485990],[5,9,528.09,"C",475290],[5,10,519.01,"C",467090],[5,11,500.92,"C",450790],[5,12,504.36,"C",453890],[5,13,486.24,"C",437590],[5,14,486.43,"C",437790],[6,1,495.13,"A",480290],[6,2,373.32,"A",362090],[6,3,364.16,"A",353190],[6,4,364.97,"A",353990],[6,5,361.6,"B",336290],[6,6,505.83,"B",470390],[6,7,419.44,"B",390090],[6,8,361.69,"C",325490],[6,9,368.19,"C",331390],[6,10,360.0,"A",349190],[6,11,360.49,"A",349690],[6,12,375.28,"A",363990],[6,13,481.33,"E",385090],[7,1,429.25,"A",416390],[7,2,367.28,"A",356290],[7,3,367.28,"A",356290],[7,4,367.28,"A",356290],[7,5,367.28,"A",356290],[7,6,367.28,"A",356290],[7,7,367.28,"A",356290],[7,8,367.28,"A",356290],[7,9,367.28,"A",356290],[7,10,367.28,"A",356290],[7,11,367.28,"C",330590],[7,12,367.28,"C",330590],[7,13,367.28,"B",341590],[7,14,367.28,"A",356290],[7,15,367.28,"A",356290],[7,16,367.28,"B",341590],[7,17,367.28,"C",330590],[7,18,367.28,"B",341590],[7,19,427.01,"A",414190],[7,20,460.92,"B",428690],[7,21,387.61,"B",360490],[7,22,387.61,"B",360490],[7,23,364.81,"B",339290],[7,24,364.81,"B",339290],[7,25,364.81,"B",339290],[7,26,364.81,"B",339290],[7,27,364.81,"B",339290],[7,28,364.81,"B",339290],[7,29,364.81,"B",339290],[7,30,364.81,"A",353890],[7,31,364.81,"A",353890],[7,32,364.81,"A",353890],[7,33,364.81,"A",353890],[7,34,364.81,"A",353890],[7,35,364.81,"A",353890],[7,36,364.81,"A",353890],[7,37,364.81,"A",353890],[7,38,422.79,"B",393190],[8,1,418.16,"B",388890],[8,2,360.0,"B",334790],[8,3,360.0,"B",334790],[8,4,360.0,"B",334790],[8,5,360.0,"B",334790],[8,6,360.0,"B",334790],[8,7,360.0,"B",334790],[8,8,360.0,"B",334790],[8,9,360.0,"B",334790],[8,10,360.0,"B",334790],[8,11,360.0,"B",334790],[8,12,360.0,"B",334790],[8,13,360.0,"B",334790],[8,14,360.0,"B",334790],[8,15,360.0,"B",334790],[8,16,360.0,"B",334790],[8,17,360.0,"B",334790],[8,18,360.0,"B",334790],[8,19,419.98,"B",390590],[8,20,475.48,"C",427890],[8,21,380.01,"C",341990],[8,22,380.01,"C",341990],[8,23,380.01,"C",341990],[8,24,369.37,"C",332390],[8,25,369.37,"C",332390],[8,26,369.37,"C",332390],[8,27,369.37,"C",332390],[8,28,369.37,"C",332390],[8,29,369.37,"B",343490],[8,30,369.37,"B",343490],[8,31,369.37,"B",343490],[8,32,369.37,"A",358290],[8,33,369.37,"A",358290],[8,34,369.37,"A",358290],[8,35,369.37,"A",358290],[8,36,369.37,"A",358290],[8,37,460.88,"A",447090],[10,1,450.98,"A",437490],[10,2,362.53,"A",351690],[10,3,362.53,"A",351690],[10,4,362.53,"A",351690],[10,5,362.53,"A",351690],[10,6,362.53,"B",337190],[10,7,362.53,"B",337190],[10,8,362.53,"B",337190],[10,9,362.53,"B",337190],[10,10,362.53,"B",337190],[10,11,362.53,"B",337190],[10,12,362.53,"B",337190],[10,13,362.53,"B",337190],[10,14,362.53,"B",337190],[10,15,362.53,"B",337190],[10,16,362.53,"B",337190],[10,17,362.53,"B",337190],[10,18,456.12,"B",424190],[10,19,479.16,"B",445590],[10,20,369.71,"B",343790],[10,21,369.71,"B",343790],[10,22,369.71,"B",343790],[10,23,369.71,"B",343790],[10,24,381.88,"B",355090],[10,25,381.88,"B",355090],[10,26,369.71,"B",343790],[10,27,369.71,"B",343790],[10,28,369.71,"B",343790],[10,29,369.71,"B",343790],[10,30,369.71,"B",343790],[10,31,369.71,"B",343790],[10,32,369.71,"B",343790],[10,33,369.71,"B",343790],[10,34,369.71,"B",343790],[10,35,477.91,"B",444490],[11,1,465.56,"B",432990],[11,2,365.49,"B",339890],[11,3,365.49,"B",339890],[11,4,365.49,"B",339890],[11,5,365.49,"B",339890],[11,6,365.49,"B",339890],[11,7,365.49,"B",339890],[11,8,365.49,"B",339890],[11,9,365.49,"B",339890],[11,10,365.49,"B",339890],[11,11,365.49,"B",339890],[11,12,365.49,"B",339890],[11,13,365.49,"B",339890],[11,14,365.49,"C",328890],[11,15,365.49,"C",328890],[11,16,365.49,"C",328890],[11,17,365.49,"C",328890],[11,18,365.49,"C",328890],[11,19,467.16,"C",420390],[11,20,431.49,"D",366790],[11,21,365.14,"E",298890],[11,22,365.14,"E",298890],[11,23,365.14,"E",298890],[11,24,365.14,"E",298890],[11,25,365.14,"E",298890],[11,26,365.14,"E",298890],[11,27,365.14,"E",298890],[11,28,365.14,"E",298890],[11,29,365.14,"E",298890],[11,30,365.14,"E",298890],[11,31,365.14,"E",298890],[11,32,365.14,"E",298890],[11,33,365.14,"E",298890],[11,34,365.14,"E",298890],[11,35,365.14,"D",310390],[11,36,365.14,"D",310390],[11,37,365.14,"D",310390],[11,38,443.43,"D",376890],[12,1,831.69,"E",665390],[12,2,613.71,"E",490990],[12,3,528.95,"E",423190],[12,4,509.95,"E",407990],[12,5,512.28,"E",409790],[12,6,492.54,"E",393990],[12,7,470.38,"E",376290],[12,8,463.24,"E",370590],[12,9,431.03,"E",344790],[12,10,416.73,"E",333390],[12,11,400.52,"E",320390],[12,12,391.98,"E",313590],[12,13,389.51,"E",311590],[12,14,396.61,"E",317290],[12,15,434.66,"E",347690],[12,16,431.93,"E",345490],[12,17,390.75,"E",312590],[12,18,424.55,"E",339590],[13,1,403.51,"B",375290],[13,2,360.71,"B",335490],[13,3,360.71,"B",335490],[13,4,360.71,"B",335490],[13,5,360.71,"B",335490],[13,6,360.71,"B",335490],[13,7,360.71,"B",335490],[13,8,360.71,"B",335490],[13,9,360.71,"B",335490],[13,10,360.71,"B",335490],[13,11,360.71,"B",335490],[13,12,360.71,"B",335490],[13,13,360.71,"B",335490],[13,14,360.71,"B",335490],[13,15,360.71,"B",335490],[13,16,360.71,"B",335490],[13,17,360.71,"B",335490],[13,18,360.71,"B",335490],[13,19,420.61,"B",391190],[13,20,473.9,"C",426490],[13,21,365.52,"C",328990],[13,22,365.52,"C",328990],[13,23,365.52,"C",328990],[13,24,365.52,"B",339890],[13,25,365.52,"B",339890],[13,26,365.52,"B",339890],[13,27,365.52,"B",339890],[13,28,365.52,"B",339890],[13,29,365.52,"B",339890],[13,30,365.52,"B",339890],[13,31,365.52,"B",339890],[13,32,365.52,"B",339890],[13,33,365.52,"B",339890],[13,34,365.52,"B",339890],[13,35,365.52,"B",339890],[13,36,365.52,"B",339890],[13,37,474.79,"B",441590],[14,1,415.51,"A",402990],[14,2,360.71,"A",349890],[14,3,360.71,"A",349890],[14,4,360.71,"A",349890],[14,5,360.71,"A",349890],[14,6,360.71,"A",349890],[14,7,360.71,"A",349890],[14,8,360.71,"A",349890],[14,9,360.71,"A",349890],[14,10,360.71,"A",349890],[14,11,360.71,"A",349890],[14,12,360.71,"A",349890],[14,13,360.71,"B",335490],[14,14,360.71,"B",335490],[14,15,360.71,"B",335490],[14,16,360.71,"B",335490],[14,17,412.3,"B",383390],[14,18,428.36,"B",398390],[14,19,371.61,"B",345590],[14,20,371.61,"B",345590],[14,21,371.61,"B",345590],[14,22,371.61,"B",345590],[14,23,371.61,"B",345590],[14,24,371.61,"B",345590],[14,25,371.61,"B",345590],[14,26,371.61,"B",345590],[14,27,371.61,"B",345590],[14,28,371.61,"B",345590],[14,29,380.75,"B",354090],[14,30,380.75,"B",354090],[14,31,371.61,"B",345590],[14,32,371.61,"B",345590],[14,33,430.55,"A",417590]];
+  const LOTS = RAW.map(([q, l, a, t, v]) => ({ id: q + "-" + l, q, l, a, t, v }));
+  const byId = new Map(LOTS.map(o => [o.id, o]));
+  const $ = s => document.querySelector(s);
+  const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+  const m2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pc1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const pc2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const nf = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+  const R$ = x => brl.format(Math.round(x));
+  const brl2 = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pad = n => String(n).padStart(2, "0");
+
+  const PRESETS = [
+    { k: "vista", name: "À vista", c: { s: 100, n: 0, i: 0, ip: false, sys: "price", na: 0, va: 0, d: 10 } },
+    { k: "24", name: "20% + 24x", c: { s: 20, n: 24, i: 0, ip: false, sys: "price", na: 0, va: 0, d: 0 } },
+    { k: "36", name: "10% + 36x", c: { s: 10, n: 36, i: 0, ip: true, sys: "price", na: 0, va: 0, d: 0 } },
+    { k: "84", name: "10% + 84x", c: { s: 10, n: 84, i: .75, ip: true, sys: "sacoc", na: 0, va: 0, d: 0 } },
+    { k: "150", name: "10% + 150x + anuais", c: { s: 10, n: 150, i: .75, ip: true, sys: "price", na: 12, va: 0, d: 0 }, annShare: .2 }
+  ];
+  // premissas fixas do valor presente; mudança só pelo Lucas, republicando a página
+  const prem = Object.freeze({ tma: 1, ipca: 4.5 });
+  const st = { id: LOTS[0].id, A: { s: 10, n: 24, i: 0, ip: false, sys: "price", na: 0, va: 0, d: 0 }, B: { s: 20, n: 30, i: 0, ip: false, sys: "price", na: 0, va: 0, d: 0 } };
+  // valor de cada anual no plano de tabela de 150x: 20% do saldo em 12 anuais, com o juro do plano
+  function presetC(key, P) {
+    const p = PRESETS.find(x => x.k === key), c = { ...p.c };
+    if (p.annShare) {
+      const S = P * (1 - c.d / 100) * (1 - c.s / 100) * p.annShare, ia = Math.pow(1 + c.i / 100, 12) - 1;
+      c.va = Math.round(S * ia / (1 - Math.pow(1 + ia, -c.na)) * 100) / 100;
+    }
+    return c;
+  }
+
+  function flows(c, P) {
+    const Pd = P * (1 - (+c.d || 0) / 100), n = Math.max(0, Math.round(+c.n || 0)), s = Math.min(100, Math.max(0, +c.s || 0)) / 100;
+    const out = { price: Pd, t0: n ? Pd * s : Pd, fl: [], first: 0, last: 0, pa: 0, na: 0, nom: 0, soc: false, bad: false };
+    if (!n) return out;
+    const i = Math.max(0, +c.i || 0) / 100, ia = Math.pow(1 + i, 12) - 1;
+    const na = Math.max(0, Math.round(+c.na || 0)), va = Math.max(0, +c.va || 0);
+    const soc = c.sys === "sacoc" && i > 0;
+    // SACOC: parcela e anual vendidas pelo valor nominal; o juro do plano é somado mês a mês até o vencimento
+    const S = Pd * (1 - s), Sa = na && va ? (soc || !ia ? va * na : va * (1 - Math.pow(1 + ia, -na)) / ia) : 0;
+    let Sm = S - Sa;
+    if (Sm < -0.5) out.bad = true;
+    Sm = Math.max(0, Sm);
+    if (i === 0) { const A = Sm / n; for (let t = 1; t <= n; t++) out.fl.push([t, A]); out.first = out.last = A; }
+    else if (soc) { const A = Sm / n; for (let t = 1; t <= n; t++) out.fl.push([t, A * Math.pow(1 + i, t)]); out.first = out.fl[0][1]; out.last = out.fl[n - 1][1]; out.nom = A; }
+    else { const pm = Sm * i / (1 - Math.pow(1 + i, -n)); for (let t = 1; t <= n; t++) out.fl.push([t, pm]); out.first = out.last = pm; }
+    if (na && va) { for (let k = 1; k <= na; k++) out.fl.push([12 * k, soc ? va * Math.pow(1 + i, 12 * k) : va]); out.pa = va; out.na = na; }
+    out.soc = soc;
+    return out;
+  }
+  function npv(c, P) {
+    const f = flows(c, P), r = prem.tma / 100, g = Math.pow(1 + prem.ipca / 100, 1 / 12) - 1;
+    let v = f.t0;
+    f.fl.forEach(([t, x]) => { v += x * (c.ip ? Math.pow(1 + g, t) : 1) / Math.pow(1 + r, t); });
+    return v;
+  }
+  const nominal = (c, P) => { const f = flows(c, P); return f.t0 + f.fl.reduce((a, x) => a + x[1], 0); };
+  function parcLine(c, P) {
+    const f = flows(c, P), n = Math.round(+c.n || 0);
+    if (!f.fl.length) return "Sem parcelas";
+    const ip = c.ip ? " + IPCA" : "";
+    if (f.soc) {
+      const ann = f.na ? ` e ${f.na} anuais de ${R$(f.pa)} nominais` : "";
+      return `${n} × ${R$(f.nom)} nominais${ann}, + ${nf.format(+c.i)}% ao mês${ip}. Com juros, a 1ª mensal sai a ${R$(f.first)} e a última a ${R$(f.last)}`;
+    }
+    const mens = Math.abs(f.first - f.last) > 1 ? `${n} mensais de ${R$(f.first)} até ${R$(f.last)}` : `${n} × ${R$(f.first)}`;
+    return `${mens}${f.na ? ` e ${f.na} anuais de ${R$(f.pa)}` : ""}${c.ip ? " + IPCA" : (+c.i ? "" : " fixas")}`;
+  }
+  const condLine = (c, P) => { const f = flows(c, P); return f.fl.length ? `Sinal ${R$(f.t0)} + ${parcLine(c, P)}` : `Pagamento único de ${R$(f.t0)}`; };
+  const sameC = (a, b) => ["s", "n", "i", "na", "d"].every(k => Math.abs((+a[k] || 0) - (+b[k] || 0)) < 1e-9) && Math.abs((+a.va || 0) - (+b.va || 0)) < 0.01 && !!a.ip === !!b.ip && (!(+a.i) || a.sys === b.sys);
+  const presetOf = (c, P) => { const p = PRESETS.find(x => sameC(presetC(x.k, P), c)); return p ? p.k : null; };
+  function describe(c) {
+    const n = Math.round(+c.n || 0);
+    if (!n) return `à vista${+c.d ? ` com ${nf.format(+c.d)}% de desconto` : ""}`;
+    const juros = +c.i ? `${nf.format(+c.i)}% ao mês${c.sys === "sacoc" ? " (SACOC)" : " (Price)"}` : "sem juros";
+    return `sinal de ${nf.format(+c.s)}% + ${n}x ${juros}${c.ip ? " + IPCA" : (+c.i ? "" : ", parcelas fixas")}${+c.na && +c.va ? `, ${Math.round(+c.na)} anuais de ${brl2.format(+c.va)}${c.sys === "sacoc" && +c.i ? " nominais" : ""}` : ""}${+c.d ? `, ${nf.format(+c.d)}% de desconto` : ""}`;
+  }
+
+  // campos de texto aceitam vírgula ou ponto; no valor em reais, ponto de milhar também
+  const fmtIn = (v, money) => { const x = +v || 0; return money ? (Number.isInteger(x) ? String(x) : x.toFixed(2).replace(".", ",")) : String(x).replace(".", ","); };
+  const num = (x, money) => {
+    let s = String(x).trim().replace(/\s|R\$|%/g, "");
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    else if (money && /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+    const v = parseFloat(s); return isFinite(v) ? v : NaN;
+  };
+  function cardHtml(k) {
+    const c = st[k];
+    const fld = (f, lab) => `<label><span class="lab">${lab}</span><input type="text" inputmode="${f === "n" || f === "na" ? "numeric" : "decimal"}" autocomplete="off" data-p="${k}" data-f="${f}" value="${fmtIn(c[f], f === "va")}"></label>`;
+    return `<div class="chead"><h2>Proposta ${k}</h2><span class="wtag" id="w${k}"></span></div>
+      <div class="pre" role="group" aria-label="Partir de um plano de tabela">${PRESETS.map(p => `<button type="button" data-p="${k}" data-pre="${p.k}">${p.name}</button>`).join("")}</div>
+      <div class="fields">
+        ${fld("s", "Sinal (%)")}
+        ${fld("n", "Parcelas mensais")}
+        ${fld("i", "Juros ao mês (%)")}
+        <label><span class="lab">Correção</span><select data-p="${k}" data-f="ip"><option value="0"${c.ip ? "" : " selected"}>Fixas</option><option value="1"${c.ip ? " selected" : ""}>IPCA</option></select></label>
+        <label><span class="lab">Sistema</span><select data-p="${k}" data-f="sys"><option value="price"${c.sys === "price" ? " selected" : ""}>Price</option><option value="sacoc"${c.sys === "sacoc" ? " selected" : ""}>SACOC</option></select></label>
+        ${fld("na", "Anuais (quantidade)")}
+        ${fld("va", "Valor da anual (R$)")}
+        ${fld("d", "Desconto (%)")}
+      </div>
+      <dl class="sum" id="sum${k}"></dl>`;
+  }
+  const lot = () => byId.get(st.id) || LOTS[0];
+  function fillQuadras() {
+    const qs = [...new Set(LOTS.map(o => o.q))];
+    $("#q").innerHTML = qs.map(q => `<option value="${q}">${pad(q)}</option>`).join("");
+  }
+  function fillLots() {
+    const o = lot();
+    $("#q").value = String(o.q);
+    $("#l").innerHTML = LOTS.filter(x => x.q === o.q).map(x => `<option value="${x.id}"${x.id === o.id ? " selected" : ""}>${pad(x.l)} · ${m2.format(x.a)} m² · Tier ${x.t}</option>`).join("");
+  }
+  let lastSummary = "";
+  function calc() {
+    const o = lot(), P = o.v;
+    $("#info").innerHTML = `Valor de tabela <b>${R$(P)}</b> · ${brl.format(Math.round(P / o.a))}/m²`;
+    const v = {};
+    ["A", "B"].forEach(k => {
+      const c = st[k], f = flows(c, P);
+      v[k] = npv(c, P);
+      $("#sum" + k).innerHTML = `
+        <dt class="lab">Preço</dt><dd>${R$(f.price)}${+c.d ? ` <span class="mut">(${nf.format(+c.d)}% de desconto)</span>` : ""}</dd>
+        <dt class="lab">${f.fl.length ? "Sinal" : "À vista"}</dt><dd>${R$(f.t0)}</dd>
+        <dt class="lab">Parcelas</dt><dd>${f.bad ? `<span class="delta loss">As anuais passam do saldo. Reduza a quantidade ou o valor.</span>` : parcLine(c, P)}</dd>
+        <dt class="lab">Total pago</dt><dd>${R$(nominal(c, P))}${c.ip ? " + IPCA" : ""}</dd>
+        <dt class="lab">Valor presente</dt><dd class="vp">${R$(v[k])}<small>${pc1.format(v[k] / P * 100)}% da tabela</small></dd>`;
+      const pk = presetOf(c, P);
+      document.querySelectorAll(`#card${k} [data-pre]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pre === pk)));
+      const sys = document.querySelector(`#card${k} [data-f="sys"]`); if (sys) sys.disabled = !(+c.i);
+    });
+    const bad = ["A", "B"].filter(k => flows(st[k], P).bad);
+    if (bad.length) {
+      ["A", "B"].forEach(k => { $("#card" + k).classList.remove("win"); $("#w" + k).textContent = ""; });
+      $("#ver").innerHTML = `<b>Ajuste a Proposta ${bad.join(" e a ")}.</b><span class="n">As anuais passam do saldo a financiar. Reduza a quantidade ou o valor de cada anual.</span>`;
+      lastSummary = "";
+      $("#mtxt").innerHTML = `<b>Ajuste a Proposta ${bad.join(" e a ")}</b>As anuais passam do saldo.`;
+      return;
+    }
+    const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
+    const dB = v.B - v.A;
+    const deltaTxt = Math.abs(dB) < 0.5 ? "Sem diferença" : (dB > 0 ? "Ganho de " : "Perda de ") + brl2.format(Math.abs(dB));
+    $("#sumB").insertAdjacentHTML("beforeend", `<dt class="lab">Em relação à A</dt><dd class="delta ${Math.abs(dB) < 0.5 ? "zero" : dB > 0 ? "gain" : "loss"}">${deltaTxt}</dd>`);
+    $("#sumA").insertAdjacentHTML("beforeend", `<dt class="lab">Em relação à A</dt><dd class="mut">Base da comparação</dd>`);
+    const diff = v.A - v.B, tie = Math.abs(diff) < P * .0005;
+    const best = diff > 0 ? "A" : "B", other = best === "A" ? "B" : "A";
+    $("#cardA").classList.toggle("win", !tie && best === "A"); $("#cardB").classList.toggle("win", !tie && best === "B");
+    $("#wA").textContent = !tie && best === "A" ? "Melhor para a VPA" : ""; $("#wB").textContent = !tie && best === "B" ? "Melhor para a VPA" : "";
+    const head = `Quadra ${pad(o.q)}, lote ${pad(o.l)} (tabela ${R$(P)})`;
+    const lines = `Proposta A: ${describe(st.A)}. Valor presente ${R$(v.A)}.\nProposta B: ${describe(st.B)}. Valor presente ${R$(v.B)}.`;
+    if (tie) {
+      $("#ver").innerHTML = `<b>Empate.</b><span class="n">As duas propostas valem praticamente o mesmo para a VPA. Diferença de ${R$(Math.abs(diff))} em valor presente.</span>`;
+      lastSummary = `${head}\n${lines}\nResultado: empate, diferença de ${R$(Math.abs(diff))} em valor presente.`;
+    } else {
+      const z = 1 - v[other] / v[best], zr = z * flows(st[best], P).price;
+      $("#ver").innerHTML = `<b>A Proposta ${best} é melhor para a VPA.</b>Vale ${R$(Math.abs(diff))} a mais em valor presente, ${pc2.format(Math.abs(diff) / P * 100)}% do preço de tabela. <span class="n">A Proposta ${best} ainda aceita até ${pc2.format(z * 100)}% de desconto a mais (${R$(zr)}) e continua empatada com a ${other}.</span>`;
+      lastSummary = `${head}\n${lines}\nResultado: a Proposta ${best} vale ${R$(Math.abs(diff))} a mais em valor presente (${pc2.format(Math.abs(diff) / P * 100)}% da tabela) e ainda aceita até ${pc2.format(z * 100)}% de desconto a mais (${R$(zr)}).`;
+    }
+    lastSummary += `\nProposta B em relação à A: ${lc(deltaTxt)} em valor presente.`;
+    lastSummary += `\nPremissas: ${nf.format(prem.tma)}% ao mês e IPCA de ${nf.format(prem.ipca)}% ao ano.`;
+    // barra fixa do celular: resultado sempre à vista enquanto se mexe nas propostas
+    const cls = Math.abs(dB) < 0.5 ? "" : dB > 0 ? "g" : "r";
+    const sub = tie ? "Empate em valor presente" : `${best} aceita até ${pc2.format((1 - v[other] / v[best]) * 100)}% de desconto a mais`;
+    $("#mtxt").innerHTML = `<b>B em relação à A: <span class="${cls}">${lc(deltaTxt)}</span></b>${sub}`;
+  }
+
+  fillQuadras(); fillLots();
+  $("#cardA").innerHTML = cardHtml("A"); $("#cardB").innerHTML = cardHtml("B");
+  $("#tma").textContent = nf.format(prem.tma) + "%"; $("#ipca").textContent = nf.format(prem.ipca) + "%";
+  calc();
+
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "q" || t.id === "l") {
+      const oldP = lot().v, keep = { A: presetOf(st.A, oldP), B: presetOf(st.B, oldP) };
+      if (t.id === "q") { const q = +t.value; st.id = LOTS.find(x => x.q === q).id; fillLots(); } else st.id = t.value;
+      ["A", "B"].forEach(k => { if (keep[k]) { st[k] = presetC(keep[k], lot().v); $("#card" + k).innerHTML = cardHtml(k); } });
+      calc();
+    }
+  });
+  document.addEventListener("input", e => {
+    const t = e.target;
+    const k = t.dataset.p, f = t.dataset.f; if (!k || !f) return;
+    if (f === "ip") st[k].ip = t.value === "1";
+    else if (f === "sys") st[k].sys = t.value;
+    else { const v = num(t.value, f === "va"); st[k][f] = isFinite(v) ? Math.max(0, v) : 0; }
+    calc();
+  });
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-pre]");
+    if (b) { const k = b.dataset.p; st[k] = presetC(b.dataset.pre, lot().v); $("#card" + k).innerHTML = cardHtml(k); calc(); return; }
+    const cb = e.target.closest("[data-copy]");
+    if (cb) {
+      const label = cb.textContent, box = $("#copybox");
+      const done = msg => { cb.textContent = msg; setTimeout(() => { cb.textContent = label; }, 1800); };
+      if (!lastSummary) return done("Ajuste antes");
+      try { await navigator.clipboard.writeText(lastSummary); box.hidden = true; return done("Copiado"); }
+      catch (err) {
+        box.value = lastSummary; box.hidden = false; box.focus(); box.select();
+        let ok = false; try { ok = document.execCommand("copy"); } catch (err2) { }
+        done(ok ? "Copiado" : "Selecione o texto");
+        if (ok) box.hidden = true; else box.scrollIntoView({ block: "center" });
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
